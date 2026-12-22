@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr Faizan AI Solutions | AI Automation Engineer & AI Agent Developer</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <script src="https://cloudflare.com"></script>
+  <style>
+    :root {
+      --bg-navy: #060914;
+      --bg-navy-light: #0d1326;
+      --deep-purple: #261138;
+      --burgundy: #421127;
+      --dark-red: #631325;
+      --blue-accent: #3b82f6;
+      --blue-glow: #60a5fa;
+      --purple-glow: #a855f7;
+      --crimson-glow: #e11d48;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --glass-bg: rgba(13, 19, 38, 0.58);
+      --glass-border: rgba(255, 255, 255, 0.09);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-navy);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* 3D Canvas Background */
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    /* Ambient Multi-Color Gradient Orbs */
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(38, 17, 56, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(59, 130, 246, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 70% 80%, rgba(99, 19, 37, 0.42) 0%, transparent 50%),
+        radial-gradient(circle at 20% 85%, rgba(66, 17, 39, 0.35) 0%, transparent 45%);
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(6, 9, 20, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff, var(--blue-glow), #d8b4fe);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .nav-cta {
+      padding: 0.55rem 1.2rem;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--blue-accent), var(--deep-purple), var(--dark-red));
+      color: #ffffff !important;
+      font-weight: 600 !important;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 4px 20px rgba(59, 130, 246, 0.25);
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 6rem 0;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 7rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      color: var(--blue-glow);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      line-height: 1.12;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.03em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, #60a5fa 0%, #c084fc 50%, #fb7185 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 620px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.9rem 1.75rem;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb 0%, #4c1d95 55%, #881337 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 10px 30px rgba(37, 99, 235, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(168, 85, 247, 0.35);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.9rem 1.75rem;
+      border-radius: 10px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      border: 1px solid var(--glass-border);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--blue-glow);
+      background: rgba(30, 41, 59, 0.7);
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .metric h4 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .metric span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Executive Card / Visual Core */
+    .hero-card {
+      background: linear-gradient(160deg, rgba(22, 28, 56, 0.75), rgba(66, 17, 39, 0.45));
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue-accent), var(--purple-glow), var(--crimson-glow));
+    }
+
+    .monogram {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--blue-accent), var(--deep-purple), var(--dark-red));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .status-list {
+      list-style: none;
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .status-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      background: rgba(6, 9, 20, 0.55);
+      border: 1px solid var(--glass-border);
+      font-size: 0.88rem;
+    }
+
+    .tag-live {
+      color: #4ade80;
+      font-weight: 600;
+      font-size: 0.78rem;
+    }
+
+    /* Section Headers */
+    .section-header {
+      margin-bottom: 3.5rem;
+    }
+
+    .section-label {
+      color: var(--blue-glow);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 650px;
+    }
+
+    /* Cards Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 1.85rem;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(96, 165, 250, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.1rem;
+    }
+
+    .pill {
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .pill-completed {
+      background: rgba(34, 197, 94, 0.14);
+      color: #4ade80;
+border: 1px solid rgba(74, 222, 128, 0.3);
+}
+.pill-capability {
+background: rgba(168, 85, 247, 0.16);
+color: #d8b4fe;
+border: 1px solid rgba(192, 132, 252, 0.3);
+}
+.pill-burgundy {
+background: rgba(225, 29, 72, 0.16);
+color: #fda4af;
+border: 1px solid rgba(251, 113, 133, 0.3);
+}
+.glass-card h3 {
+font-size: 1.3rem;
+margin-bottom: 0.75rem;
+color: #ffffff;
+}
+.glass-card p {
+color: var(--text-muted);
+font-size: 0.95rem;
+margin-bottom: 1.25rem;
+}
+.problem-solution {
+background: rgba(6, 9, 20, 0.5);
+border-left: 3px solid var(--crimson-glow);
+padding: 0.85rem 1rem;
+border-radius: 0 8px 8px 0;
+font-size: 0.86rem;
+color: #cbd5e1;
+margin-bottom: 1.25rem;
+}
+.tech-tags {
+display: flex;
+flex-wrap: wrap;
+gap: 0.5rem;
+}
+.tech-tag {
+font-size: 0.76rem;
+padding: 0.28rem 0.65rem;
+border-radius: 6px;
+background: rgba(255, 255, 255, 0.05);
+color: #cbd5e1;
+border: 1px solid rgba(255, 255, 255, 0.08);
+}
+/* Contact Section */
+.contact-box {
+background: linear-gradient(135deg, rgba(13, 19, 38, 0.88), rgba(38, 17, 56, 0.85), rgba(66, 17, 39, 0.82));
+border: 1px solid rgba(255, 255, 255, 0.14);
+border-radius: 22px;
+padding: 3.5rem 2.5rem;
+text-align: center;
+backdrop-filter: blur(18px);
+box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+}
+.contact-box h2 {
+font-size: clamp(1.9rem, 3vw, 2.5rem);
+margin-bottom: 1rem;
+}
+.contact-box p {
+color: #cbd5e1;
+max-width: 600px;
+margin: 0 auto 2.25rem auto;
+}
+.contact-methods {
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 1.25rem;
+}
+.contact-card {
+display: flex;
+align-items: center;
+gap: 0.85rem;
+padding: 1rem 1.6rem;
+border-radius: 12px;
+background: rgba(6, 9, 20, 0.72);
+border: 1px solid rgba(255, 255, 255, 0.14);
+color: #ffffff;
+text-decoration: none;
+font-weight: 500;
+transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.contact-card:hover {
+transform: translateY(-3px);
+border-color: var(--blue-glow);
+}
+footer {
+border-top: 1px solid var(--glass-border);
+padding: 2rem 0;
+text-align: center;
+color: var(--text-muted);
+font-size: 0.88rem;
+}
+@media (max-width: 900px) {
+.hero-grid {
+grid-template-columns: 1fr;
+}
+.nav-links {
+display: none;
+}
+}
+
+
+Mr Faizan AI Solutions
+
+Completed Systems
+Capabilities
+Tech Stack
+Book Consultation
+
+
+AI Automation Engineer & AI Agent Developer
+
+
+Engineering Intelligent AI Agents & Revenue Workflows That Scale Operations.
+I design and deploy production-ready multi-agent systems, RAG knowledge assistants, and automated real estate & B2B outreach pipelines—eliminating manual bottlenecks and capturing leads in seconds.
+Explore Built Systems
+WhatsApp Direct
+
+
+
+100+ Hrs
+Monthly Manual Work Saved
+
+
+< 60 Sec
+Automated Lead Response
+
+
+24/7
+Autonomous AI Agents
+
+
+FZ
+Faizan Zafar
+Founder — Mr Faizan AI Solutions
+Focused on business outcomes over hype: sub-minute lead qualification, zero-leakage CRM pipelines, and custom RAG knowledge systems.
+Verified Implementations
+Completed AI Systems & Automations
+Real-world automation architectures engineered to solve lead leakage, slow follow-ups, and repetitive customer support.
+Completed System
+Real Estate Automation
+
+End-to-End Real Estate Lead & Viewing Engine
+Captures incoming buyer and tenant leads instantly, qualifies budget and timeline, sends automated follow-ups, notifies property owners, and coordinates viewing schedules.
+Business Impact: Eliminates delayed broker responses and stops high-intent property leads from going cold.
+
+
+
+n8n Workflows
+OpenAI
+Airtable CRM
+Webhooks
+
+Completed System
+RAG Knowledge Base
+
+Property FAQ RAG Bot
+Retrieval-Augmented Generation assistant trained on live property listings, fee structures, rental policies, and availability documents to deliver accurate instant answers.
+Business Impact: Cuts repetitive agent phone calls by answering complex listing and policy questions 24/7 without hallucinations.
+
+
+
+RAG System
+Vector Search
+Python
+OpenAI API
+
+Completed System
+Conversational AI
+
+WhatsApp AI Property & Lead Qualification Agent
+Handles inbound WhatsApp property inquiries naturally, answers FAQs, qualifies buyer intent, and logs structured lead profiles directly into the CRM.
+Business Impact: Converts casual WhatsApp messages into qualified, sales-ready appointments automatically.
+
+
+
+WhatsApp API
+AI Agent
+n8n
+CRM Sync
+
+Completed System
+Inbox Operations
+
+AI Email Classification & Auto-Reply Pipeline
+Automatically reads incoming business emails, applies smart labels by intent, drafts context-aware AI replies, and alerts team members on priority threads.
+Business Impact: Saves hours of daily inbox triage while ensuring urgent client messages never slip through.
+
+
+
+Email Automation
+LLM Classification
+n8n
+Notifications
+
+Completed System
+B2B Growth
+
+Personalized Cold Outreach & Verification Workflow
+Automates prospect email verification, generates hyper-personalized outreach copy using prospect data, and manages multi-step follow-up sequences with reply detection.
+Business Impact: Protects sender reputation via automated verification while scaling personalized B2B outreach.
+
+
+
+Cold Outreach
+Email Verification
+Python
+n8n
+
+
+
+Engineering Capabilities
+Core Automation & AI Architecture Services
+Modular solutions tailored to integrate seamlessly with your existing software, databases, and communication channels.
+Capability
+
+Autonomous & Multi-Agent Systems
+Specialized AI agents that collaborate to research leads, execute multi-step business logic, call external tools, and report outcomes.
+Capability
+
+Custom RAG Knowledge Systems
+Private document Q&A systems connected to your SOPs, PDFs, property catalogs, and internal databases with source-grounded accuracy.
+Capability
+
+CRM & Custom API Integrations
+Bi-directional syncing across Airtable, HubSpot, GoHighLevel, custom REST APIs, and webhooks so data flows without manual entry.
+Capability
+
+End-to-End n8n Workflow Engineering
+Scalable, error-handled n8n automation pipelines with retry logic, logging, and real-time Slack/WhatsApp alerts.
+Capability
+
+Python & OpenAI Custom Scripting
+Custom Python microservices, data enrichment scripts, and structured LLM output pipelines when off-the-shelf tools hit limits.
+Capability
+
+Email Verification & Deliverability Ops
+Automated list cleaning, bounce prevention, and domain-safe outreach pacing built directly into your lead acquisition flow.
+Production Stack
+Technologies & Platforms
+
+n8n
+OpenAI / LLMs
+Python
+RAG & Vector DBs
+WhatsApp Business API
+Airtable
+REST APIs & Webhooks
+Email Automation
+
+
+Let's Automate Your Operations
+Ready to Eliminate Manual Bottlenecks?
+Reach out directly to discuss your real estate workflow, custom AI agent, or business automation project.
+📱 WhatsApp: +92 345 6709012
+
+
+✉️ Email: mrfaizan.ai.solutions@gmail.com
+
+
+
+© 2026 Mr Faizan AI Solutions — Engineered by Faizan Zafar. All rights reserved.
+const canvas = document.getElementById('bg-canvas');
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+camera.position.z = 28;
+const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+// Create 3D Wireframe Icosahedron Core
+const coreGeo = new THREE.IcosahedronGeometry(9, 2);
+const coreMat = new THREE.MeshBasicMaterial({
+color: 0x3b82f6,
+wireframe: true,
+transparent: true,
+opacity: 0.14
+});
+const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+coreMesh.position.set(8, 1, -4);
+scene.add(coreMesh);
+// Secondary Inner Burgundy/Purple Ring
+const ringGeo = new THREE.TorusGeometry(12, 0.06, 16, 100);
+const ringMat = new THREE.MeshBasicMaterial({
+color: 0xa855f7,
+transparent: true,
+opacity: 0.22
+});
+const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+ringMesh.position.set(8, 1, -4);
+ringMesh.rotation.x = Math.PI / 3;
+scene.add(ringMesh);
+// Floating Particles
+const particlesCount = 260;
+const posArray = new Float32Array(particlesCount * 3);
+const colorsArray = new Float32Array(particlesCount * 3);
+const palette = [
+new THREE.Color(0x3b82f6), // Blue
+new THREE.Color(0x9333ea), // Deep Purple
+new THREE.Color(0xe11d48)  // Crimson/Burgundy
+];
+for (let i = 0; i < particlesCount; i++) {
+posArray[i * 3] = (Math.random() - 0.5) * 60;
+posArray[i * 3 + 1] = (Math.random() - 0.5) * 40;
+posArray[i * 3 + 2] = (Math.random() - 0.5) * 35;
+const c = palette[i % palette.length];
+colorsArray[i * 3] = c.r;
+colorsArray[i * 3 + 1] = c.g;
+colorsArray[i * 3 + 2] = c.b;
+}
+const particlesGeo = new THREE.BufferGeometry();
+particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+particlesGeo.setAttribute('color', new THREE.BufferAttribute(colorsArray, 3));
+const particlesMat = new THREE.PointsMaterial({
+size: 0.18,
+vertexColors: true,
+transparent: true,
+opacity: 0.75
+});
+const particlesMesh = new THREE.Points(particlesGeo, particlesMat);
+scene.add(particlesMesh);
+let mouseX = 0;
+let mouseY = 0;
+window.addEventListener('mousemove', (e) => {
+mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+});
+function animate() {
+requestAnimationFrame(animate);
+coreMesh.rotation.y += 0.0022;
+coreMesh.rotation.x += 0.0012;
+ringMesh.rotation.z -= 0.0018;
+particlesMesh.rotation.y += 0.0006;
+camera.position.x += (mouseX * 1.5 - camera.position.x) * 0.04;
+camera.position.y += (-mouseY * 1.5 - camera.position.y) * 0.04;
+camera.lookAt(scene.position);
+renderer.render(scene, camera);
+}
+animate();
+window.addEventListener('resize', () => {
+camera.aspect = window.innerWidth / window.innerHeight;
+camera.updateProjectionMatrix();
+renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+
