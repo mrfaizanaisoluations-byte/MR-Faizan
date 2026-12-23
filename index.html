@@ -3,60 +3,145 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mr Faizan AI Solutions | AI Automation Engineer</title>
+  <title>Mr Faizan AI Solutions | AI Automation Engineer & AI Agent Developer</title>
   <script src="https://cloudflare.com"></script>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    html { scroll-behavior: smooth; }
-    body { background: #060914; color: #f8fafc; line-height: 1.6; overflow-x: hidden; }
-    #bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-    .glow { position: fixed; inset: 0; z-index: 0; pointer-events: none;
-      background: radial-gradient(circle at 15% 20%, rgba(38,17,56,0.75), transparent 45%),
-                  radial-gradient(circle at 85% 30%, rgba(59,130,246,0.28), transparent 45%),
-                  radial-gradient(circle at 75% 80%, rgba(99,19,37,0.55), transparent 50%); }
-    nav, section, footer { position: relative; z-index: 2; }
-    nav { position: fixed; top: 0; width: 100%; z-index: 99; background: rgba(6,9,20,0.88); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.1); }
-    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
-    .nav-in { display: flex; justify-content: space-between; align-items: center; height: 68px; }
-    .logo { font-size: 1.2rem; font-weight: 700; color: #fff; text-decoration: none; }
-    .menu { display: flex; gap: 22px; align-items: center; }
-    .menu a { color: #94a3b8; text-decoration: none; font-size: 0.92rem; }
-    .menu a:hover { color: #fff; }
-    .btn-sm { padding: 8px 16px; border-radius: 8px; background: linear-gradient(135deg, #2563eb, #4c1d95, #881337); color: #fff !important; font-weight: 600; }
-    section { padding: 85px 0; }
-    .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 100px; }
-    .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: center; }
-    .pill { display: inline-block; padding: 6px 14px; border-radius: 50px; background: rgba(59,130,246,0.16); border: 1px solid rgba(96,165,250,0.35); color: #60a5fa; font-size: 0.82rem; font-weight: 600; margin-bottom: 18px; }
-    h1 { font-size: clamp(2.1rem, 4.2vw, 3.4rem); line-height: 1.15; margin-bottom: 16px; }
-    .grad { background: linear-gradient(90deg, #60a5fa, #c084fc, #fb7185); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .sub { color: #94a3b8; font-size: 1.05rem; margin-bottom: 28px; }
-    .btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 32px; }
-    .btn1 { padding: 13px 24px; border-radius: 10px; background: linear-gradient(135deg, #2563eb, #4c1d95, #881337); color: #fff; text-decoration: none; font-weight: 600; }
-    .btn2 { padding: 13px 24px; border-radius: 10px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #fff; text-decoration: none; font-weight: 600; }
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; }
-    .stats h4 { font-size: 1.4rem; }
-    .stats span { font-size: 0.82rem; color: #94a3b8; }
-    .profile-card { background: linear-gradient(160deg, rgba(22,28,56,0.88), rgba(66,17,39,0.65)); border: 1px solid rgba(255,255,255,0.14); border-radius: 18px; padding: 28px; }
-    .avatar { width: 64px; height: 64px; border-radius: 14px; background: linear-gradient(135deg, #3b82f6, #881337); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; margin-bottom: 14px; }
-    .list { list-style: none; margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
-    .list li { display: flex; justify-content: space-between; padding: 10px 14px; border-radius: 8px; background: rgba(6,9,20,0.7); font-size: 0.86rem; }
-    .live { color: #4ade80; font-weight: 600; }
-    .sec-title { margin-bottom: 36px; }
-    .sec-title span { color: #60a5fa; font-size: 0.8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
-    .sec-title h2 { font-size: 2.1rem; margin: 6px 0; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
-    .card { background: rgba(13,19,38,0.82); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
-    .tag { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.74rem; font-weight: 600; background: rgba(34,197,94,0.15); color: #4ade80; margin-bottom: 12px; }
-    .tag-p { background: rgba(168,85,247,0.18); color: #d8b4fe; }
-    .card h3 { font-size: 1.2rem; margin-bottom: 10px; }
-    .card p { color: #94a3b8; font-size: 0.92rem; margin-bottom: 14px; }
-    .impact { background: rgba(6,9,20,0.7); border-left: 3px solid #e11d48; padding: 10px 12px; font-size: 0.84rem; color: #cbd5e1; margin-bottom: 14px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip { font-size: 0.75rem; padding: 4px 9px; border-radius: 6px; background: rgba(255,255,255,0.07); color: #cbd5e1; }
-    .cta-box { background: linear-gradient(135deg, rgba(13,19,38,0.95), rgba(66,17,39,0.9)); border: 1px solid rgba(255,255,255,0.15); border-radius: 20px; padding: 44px 24px; text-align: center; }
-    .cta-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 24px; }
-    .cta-btn { padding: 14px 24px; border-radius: 10px; background: rgba(6,9,20,0.85); border: 1px solid rgba(255,255,255,0.15); color: #fff; text-decoration: none; font-weight: 600; }
-    footer { border-top: 1px solid rgba(255,255,255,0.1); padding: 24px 0; text-align: center; color: #94a3b8; font-size: 0.86rem; }
-    @media (max-width: 850px) { .hero-grid { grid-template-columns: 1fr; } .menu { display: none; } }
+    *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+    html{scroll-behavior:smooth}
+    body{background:#060914;color:#f8fafc;line-height:1.6;overflow-x:hidden}
+    #bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+    .glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 15% 20%,rgba(38,17,56,.75),transparent 45%),radial-gradient(circle at 85% 30%,rgba(59,130,246,.28),transparent 45%),radial-gradient(circle at 75% 80%,rgba(99,19,37,.55),transparent 50%)}
+    nav,section,footer{position:relative;z-index:2}
+    nav{position:fixed;top:0;width:100%;z-index:99;background:rgba(6,9,20,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.1)}
+    .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+    .nav-in{display:flex;justify-content:space-between;align-items:center;height:68px}
+    .logo{font-size:1.2rem;font-weight:700;background:linear-gradient(90deg,#fff,#60a5fa,#d8b4fe);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none}
+    .menu{display:flex;gap:22px;align-items:center}
+    .menu a{color:#94a3b8;text-decoration:none;font-size:.92rem}
+    .menu a:hover{color:#fff}
+    .btn-sm{padding:8px 16px;border-radius:8px;background:linear-gradient(135deg,#2563eb,#4c1d95,#881337);color:#fff!important;font-weight:600}
+    section{padding:85px 0}
+    .hero{min-height:100vh;display:flex;align-items:center;padding-top:100px}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+    .pill{display:inline-block;padding:6px 14px;border-radius:50px;background:rgba(59,130,246,.16);border:1px solid rgba(96,165,250,.35);color:#60a5fa;font-size:.82rem;font-weight:600;margin-bottom:18px}
+    h1{font-size:clamp(2.1rem,4.2vw,3.4rem);line-height:1.15;margin-bottom:16px}
+    .grad{background:linear-gradient(90deg,#60a5fa,#c084fc,#fb7185);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .sub{color:#94a3b8;font-size:1.05rem;margin-bottom:28px}
+    .btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:32px}
+    .btn1{padding:13px 24px;border-radius:10px;background:linear-gradient(135deg,#2563eb,#4c1d95,#881337);color:#fff;text-decoration:none;font-weight:600}
+    .btn2{padding:13px 24px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);color:#fff;text-decoration:none;font-weight:600}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border-top:1px solid rgba(255,255,255,.1);padding-top:20px}
+    .stats h4{font-size:1.4rem}
+    .stats span{font-size:.82rem;color:#94a3b8}
+    .profile-card{background:linear-gradient(160deg,rgba(22,28,56,.88),rgba(66,17,39,.65));border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:28px}
+    .avatar{width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,#3b82f6,#881337);display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:700;margin-bottom:14px}
+    .list{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:10px}
+    .list li{display:flex;justify-content:space-between;padding:10px 14px;border-radius:8px;background:rgba(6,9,20,.7);font-size:.86rem}
+    .live{color:#4ade80;font-weight:600}
+    .sec-title{margin-bottom:36px}
+    .sec-title span{color:#60a5fa;font-size:.8rem;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+    .sec-title h2{font-size:2.1rem;margin:6px 0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+    .card{background:rgba(13,19,38,.82);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:24px;display:flex;flex-direction:column;justify-content:space-between}
+    .tag{display:inline-block;padding:4px 10px;border-radius:20px;font-size:.74rem;font-weight:600;background:rgba(34,197,94,.15);color:#4ade80;margin-bottom:12px}
+    .tag-p{background:rgba(168,85,247,.18);color:#d8b4fe}
+    .card h3{font-size:1.2rem;margin-bottom:10px}
+    .card p{color:#94a3b8;font-size:.92rem;margin-bottom:14px}
+    .impact{background:rgba(6,9,20,.7);border-left:3px solid #e11d48;padding:10px 12px;font-size:.84rem;color:#cbd5e1;margin-bottom:14px}
+    .chips{display:flex;flex-wrap:wrap;gap:6px}
+    .chip{font-size:.75rem;padding:4px 9px;border-radius:6px;background:rgba(255,255,255,.07);color:#cbd5e1}
+    .cta-box{background:linear-gradient(135deg,rgba(13,19,38,.95),rgba(66,17,39,.9));border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:44px 24px;text-align:center}
+    .cta-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:24px}
+    .cta-btn{padding:14px 24px;border-radius:10px;background:rgba(6,9,20,.85);border:1px solid rgba(255,255,255,.15);color:#fff;text-decoration:none;font-weight:600}
+    footer{border-top:1px solid rgba(255,255,255,.1);padding:24px 0;text-align:center;color:#94a3b8;font-size:.86rem}
+    @media(max-width:850px){.hero-grid{grid-template-columns:1fr}.menu{display:none}}
   </style>
 </head>
+<body>
+  <canvas id="bg"></canvas>
+  <div class="glow"></div>
+
+  <nav>
+    <div class="wrap nav-in">
+      <a href="#" class="logo">Mr Faizan AI Solutions</a>
+      <div class="menu">
+        <a href="#projects">Completed Systems</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#contact" class="btn-sm">Book Consultation</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="pill">● AI Automation Engineer &amp; AI Agent Developer</div>
+        <h1>Engineering Intelligent <span class="grad">AI Agents &amp; Revenue Workflows</span> That Scale Operations.</h1>
+        <p class="sub">I design and deploy production-ready multi-agent systems, RAG knowledge assistants, and automated real estate &amp; B2B outreach pipelines—eliminating manual bottlenecks and capturing leads in seconds.</p>
+        <div class="btns">
+          <a href="#projects" class="btn1">Explore Built Systems</a>
+          <a href="https://wa.me" target="_blank" rel="noopener" class="btn2">WhatsApp Direct</a>
+        </div>
+        <div class="stats">
+          <div><h4>100+ Hrs</h4><span>Monthly Work Saved</span></div>
+          <div><h4>&lt; 60 Sec</h4><span>Lead Response Time</span></div>
+          <div><h4>24/7</h4><span>Autonomous AI Agents</span></div>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="avatar">FZ</div>
+        <h3>Faizan</h3>
+        <p style="color:#60a5fa;font-size:.9rem;font-weight:600;margin:4px 0 8px">Founder — Mr Faizan AI Solutions</p>
+        <p style="color:#94a3b8;font-size:.88rem">Focused on real business outcomes: sub-minute lead qualification, zero-leakage CRM pipelines, and custom RAG systems.</p>
+        <ul class="list">
+          <li><span>Real Estate Lead &amp; Viewing Engine</span><span class="live">● Live</span></li>
+          <li><span>Property FAQ RAG Assistant</span><span class="live">● Live</span></li>
+          <li><span>WhatsApp &amp; Email AI Agents</span><span class="live">● Live</span></li>
+          <li><span>n8n + Python + OpenAI Stack</span><span class="live">● Active</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-title">
+        <span>Verified Implementations</span>
+        <h2>Completed AI Systems &amp; Automations</h2>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <span class="tag">Completed System</span>
+            <h3>Real Estate Lead &amp; Viewing Engine</h3>
+            <p>Captures incoming buyer and tenant leads instantly, qualifies budget and timeline, sends automated follow-ups, notifies owners, and schedules viewings.</p>
+            <div class="impact"><strong>Impact:</strong> Eliminates delayed broker responses and stops high-intent leads from going cold.</div>
+          </div>
+          <div class="chips"><span class="chip">n8n</span><span class="chip">OpenAI</span><span class="chip">Airtable</span><span class="chip">Webhooks</span></div>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="tag">Completed System</span>
+            <h3>Property FAQ RAG Bot</h3>
+            <p>Knowledge-based AI assistant trained on property listings, fee structures, rental policies, and availability documents for instant accurate Q&amp;A.</p>
+            <div class="impact"><strong>Impact:</strong> Cuts repetitive agent calls by answering listing and policy questions 24/7.</div>
+          </div>
+          <div class="chips"><span class="chip">RAG System</span><span class="chip">Python</span><span class="chip">OpenAI API</span></div>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="tag">Completed System</span>
+            <h3>WhatsApp AI Property &amp; Lead Agent</h3>
+            <p>Handles inbound WhatsApp inquiries naturally, answers FAQs, qualifies buyer intent, and logs structured lead profiles into your CRM.</p>
+            <div class="impact"><strong>Impact:</strong> Converts casual WhatsApp messages into sales-ready appointments automatically.</div>
+          </div>
+          <div class="chips"><span class="chip">WhatsApp API</span><span class="chip">AI Agent</span><span class="chip">n8n</span></div>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="tag">Completed System</span>
+            <h3>AI Email Classification &amp; Reply Pipeline</h3>
