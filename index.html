@@ -1,157 +1,82 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mr Faizan AI Solutions | AI Automation Engineer & AI Agent Developer</title>
-  <link rel="stylesheet" href="style.css" />
-  <script src="https://cloudflare.com"></script>
-</head>
-<body>
-  <canvas id="bg3d"></canvas>
-  <div class="aurora"></div>
-
-  <nav>
-    <div class="wrap nav-in">
-      <a href="#" class="logo">Mr Faizan AI Solutions</a>
-      <div class="menu">
-        <a href="#projects">Completed Systems</a>
-        <a href="#capabilities">Capabilities</a>
-        <a href="#stack">Tech Stack</a>
-        <a href="#contact" class="nav-btn">Book Consultation</a>
-      </div>
-    </div>
-  </nav>
-
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="badge"><span class="dot"></span> AI Automation Engineer &amp; AI Agent Developer</div>
-        <h1>Engineering Intelligent <span class="grad">AI Agents &amp; Revenue Workflows</span> That Scale Operations.</h1>
-        <p class="sub">I design and deploy production-ready multi-agent systems, RAG knowledge assistants, and automated real estate &amp; B2B outreach pipelines—eliminating manual bottlenecks and capturing leads in seconds.</p>
-        <div class="btns">
-          <a href="#projects" class="btn1">Explore Built Systems</a>
-          <a href="https://wa.me" target="_blank" rel="noopener" class="btn2">WhatsApp Direct</a>
-        </div>
-        <div class="socials">
-          <a href="https://linkedin.com" target="_blank" rel="noopener" class="soc-pill">🔗 LinkedIn</a>
-          <a href="https://github.com" target="_blank" rel="noopener" class="soc-pill">💻 GitHub</a>
-          <a href="https://wa.me" target="_blank" rel="noopener" class="soc-pill">📱 WhatsApp</a>
-          <a href="mailto:mrfaizan.ai.solutions@gmail.com" class="soc-pill">✉️ Email</a>
-        </div>
-        <div class="stats">
-          <div><h4>100+ Hrs</h4><span>Monthly Work Saved</span></div>
-          <div><h4>&lt; 60 Sec</h4><span>Lead Response Time</span></div>
-          <div><h4>24/7</h4><span>Autonomous AI Agents</span></div>
-        </div>
-      </div>
-
-      <div class="glass-profile">
-        <img src="photo.jpg.png" alt="Faizan - AI Automation Engineer" class="portrait" />
-        <h3>Faizan</h3>
-        <p style="color:#60a5fa; font-size:0.9rem; font-weight:600; margin:4px 0 8px;">Founder — Mr Faizan AI Solutions</p>
-        <p style="color:#94a3b8; font-size:0.88rem;">Focused on business outcomes: sub-minute lead qualification, zero-leakage CRM pipelines, and custom RAG systems.</p>
-        <ul class="list">
-          <li><span>Real Estate Lead &amp; Viewing Engine</span><span class="live">● Live</span></li>
-          <li><span>Property FAQ RAG Assistant</span><span class="live">● Live</span></li>
-          <li><span>WhatsApp &amp; Email AI Agents</span><span class="live">● Live</span></li>
-          <li><span>n8n + Python + OpenAI Stack</span><span class="live">● Active</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="projects">
-    <div class="wrap">
-      <div class="sec-head">
-        <span>Verified Implementations</span>
-        <h2>Completed AI Systems &amp; Automations</h2>
-        <p>Production automation architectures engineered to solve lead leakage, slow follow-ups, and repetitive customer inquiries.</p>
-      </div>
-      <div class="grid">
-        <div class="card">
-          <div>
-            <span class="tag">Completed System</span>
-            <h3>Real Estate Lead &amp; Viewing Engine</h3>
-            <p>Captures incoming buyer and tenant leads instantly, qualifies budget and timeline, sends automated follow-ups, notifies owners, and schedules viewings.</p>
-            <div class="impact"><strong>Impact:</strong> Eliminates delayed broker responses and stops high-intent property leads from going cold.</div>
-          </div>
-          <div class="chips"><span class="chip">n8n</span><span class="chip">OpenAI</span><span class="chip">Airtable CRM</span><span class="chip">Webhooks</span></div>
-        </div>
-
-        <div class="card">
-          <div>
-            <span class="tag">Completed System</span>
-            <h3>Property FAQ RAG Bot</h3>
-            <p>Knowledge-based AI assistant trained on property listings, fee structures, rental policies, and availability documents for accurate 24/7 Q&amp;A.</p>
-            <div class="impact"><strong>Impact:</strong> Cuts repetitive agent calls by answering listing and policy questions instantly.</div>
-          </div>
-          <div class="chips"><span class="chip">RAG System</span><span class="chip">Vector Search</span><span class="chip">Python</span><span class="chip">OpenAI</span></div>
-        </div>
-
-        <div class="card">
-          <div>
-            <span class="tag">Completed System</span>
-            <h3>WhatsApp AI Property &amp; Lead Agent</h3>
-            <p>Handles inbound WhatsApp inquiries naturally, answers FAQs, qualifies buyer intent, and logs structured lead profiles directly into your CRM.</p>
-            <div class="impact"><strong>Impact:</strong> Converts casual WhatsApp messages into qualified, sales-ready appointments automatically.</div>
-          </div>
-          <div class="chips"><span class="chip">WhatsApp API</span><span class="chip">AI Agent</span><span class="chip">n8n</span><span class="chip">CRM</span></div>
-        </div>
-
-        <div class="card">
-          <div>
-            <span class="tag">Completed System</span>
-            <h3>AI Email Classification &amp; Reply Pipeline</h3>
-            <p>Reads incoming business emails, applies smart intent labels, drafts context-aware AI replies, and alerts team members on priority threads.</p>
-            <div class="impact"><strong>Impact:</strong> Saves hours of daily inbox triage while ensuring urgent client emails never slip through.</div>
-          </div>
-          <div class="chips"><span class="chip">Email Automation</span><span class="chip">LLM</span><span class="chip">n8n</span><span class="chip">Alerts</span></div>
-        </div>
-
-        <div class="card">
-          <div>
-            <span class="tag">Completed System</span>
-            <h3>Personalized Cold Outreach &amp; Verification</h3>
-            <p>Automates prospect email verification, generates hyper-personalized outreach copy using prospect data, and manages multi-step follow-ups.</p>
-            <div class="impact"><strong>Impact:</strong> Protects sender reputation via verification while scaling personalized B2B outreach.</div>
-          </div>
-          <div class="chips"><span class="chip">Cold Outreach</span><span class="chip">Verification</span><span class="chip">Python</span><span class="chip">n8n</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="capabilities">
-    <div class="wrap">
-      <div class="sec-head">
-        <span>Engineering Capabilities</span>
-        <h2>Core Automation &amp; AI Architecture Services</h2>
-        <p>Modular AI and workflow systems tailored to integrate cleanly with your existing software and databases.</p>
-      </div>
-      <div class="grid">
-        <div class="card"><div><span class="tag tag-p">Capability</span><h3>Autonomous &amp; Multi-Agent Systems</h3><p>Specialized AI agents that collaborate to research leads, execute business logic, and call external APIs.</p></div></div>
-        <div class="card"><div><span class="tag tag-p">Capability</span><h3>Custom RAG Knowledge Systems</h3><p>Private document Q&amp;A systems connected to your SOPs, PDFs, and property catalogs with source-grounded accuracy.</p></div></div>
-        <div class="card"><div><span class="tag tag-r">Capability</span><h3>CRM &amp; Custom API Integrations</h3><p>Bi-directional syncing across Airtable, HubSpot, GoHighLevel, custom REST APIs, and webhooks.</p></div></div>
-        <div class="card"><div><span class="tag tag-p">Capability</span><h3>End-to-End n8n Workflow Engineering</h3><p>Scalable, error-handled n8n pipelines with retry logic, logging, and real-time WhatsApp/Slack alerts.</p></div></div>
-        <div class="card"><div><span class="tag tag-r">Capability</span><h3>Python &amp; OpenAI Custom Scripting</h3><p>Custom Python microservices, data enrichment scripts, and structured LLM output pipelines.</p></div></div>
-        <div class="card"><div><span class="tag tag-p">Capability</span><h3>Email Verification &amp; Deliverability Ops</h3><p>Automated list cleaning, bounce prevention, and domain-safe outreach pacing built into your lead flow.</p></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="stack" style="padding-top: 10px;">
-    <div class="wrap">
-      <div class="card" style="text-align:center; padding:36px;">
-        <span style="color:#60a5fa; font-size:0.8rem; font-weight:700; letter-spacing:2px; text-transform:uppercase;">Production Stack</span>
-        <h3 style="font-size:1.6rem; margin:8px 0 18px;">Technologies &amp; Platforms</h3>
-        <div class="chips" style="justify-content:center; gap:10px;">
-          <span class="chip" style="font-size:0.88rem; padding:8px 16px;">n8n</span>
-          <span class="chip" style="font-size:0.88rem; padding:8px 16px;">OpenAI / LLMs</span>
-          <span class="chip" style="font-size:0.88rem; padding:8px 16px;">Python</span>
-          <span class="chip" style="font-size:0.88rem; padding:8px 16px;">RAG &amp; Vector DBs</span>
-          <span class="chip" style="font-size:0.88rem; padding:8px 16px;">WhatsApp Business API</span>
-          <span class="chip" style="font-size:0.88rem; padding:8px 16px;">Airtable</span>
-          <span class="chip" style="font-size:0.88rem; padding:8px 16px;">REST APIs &amp; Webhooks</span>
-          <span class="chip" style="font-size:0.88rem; padding:8px 16px;">Email Automation</span>
-        </div>
+@import url('https://googleapis.com');
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+html { scroll-behavior: smooth; }
+body { background: #090612; color: #f8fafc; line-height: 1.6; overflow-x: hidden; }
+#bg3d { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
+.aurora { position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(circle at 18% 25%, rgba(76,20,108,0.48), transparent 48%),
+              radial-gradient(circle at 82% 22%, rgba(136,19,55,0.42), transparent 48%),
+              radial-gradient(circle at 70% 80%, rgba(59,7,100,0.45), transparent 50%),
+              linear-gradient(135deg, #090612 0%, #150924 50%, #1f0818 100%); }
+nav, section, footer { position: relative; z-index: 2; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+nav { position: fixed; top: 0; width: 100%; z-index: 99; background: rgba(9,6,18,0.78); backdrop-filter: blur(18px); border-bottom: 1px solid rgba(255,255,255,0.07); }
+.nav-in { display: flex; justify-content: space-between; align-items: center; height: 74px; }
+.brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: #fff; }
+.brand-icon { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #a855f7, #ec4899); display: flex; align-items: center; justify-content: center; font-weight: 800; box-shadow: 0 0 20px rgba(168,85,247,0.45); }
+.brand-txt strong { display: block; font-size: 0.98rem; line-height: 1.1; }
+.brand-txt span { font-size: 0.62rem; letter-spacing: 2px; color: #a1a1aa; text-transform: uppercase; }
+.menu { display: flex; gap: 26px; align-items: center; }
+.menu a { color: #cbd5e1; text-decoration: none; font-size: 0.88rem; font-weight: 500; transition: 0.2s; }
+.menu a:hover { color: #fff; }
+.nav-right { display: flex; align-items: center; gap: 12px; }
+.icon-sq { width: 34px; height: 34px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); display: inline-flex; align-items: center; justify-content: center; color: #e2e8f0; text-decoration: none; font-size: 0.82rem; font-weight: 700; transition: 0.2s; }
+.icon-sq:hover { border-color: #c084fc; background: rgba(168,85,247,0.18); }
+.hire-btn { padding: 9px 20px; border-radius: 50px; background: linear-gradient(90deg, #9333ea, #db2777); color: #fff; text-decoration: none; font-size: 0.86rem; font-weight: 600; box-shadow: 0 4px 20px rgba(219,39,119,0.35); }
+section { padding: 88px 0; }
+.hero { min-height: 100vh; display: flex; align-items: center; padding-top: 105px; }
+.hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
+.kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 0.72rem; font-weight: 700; letter-spacing: 2.2px; text-transform: uppercase; color: #e879f9; margin-bottom: 14px; }
+.kicker::before { content: ""; width: 24px; height: 2px; background: linear-gradient(90deg, #a855f7, #ec4899); }
+h1 { font-size: clamp(2.4rem, 4.6vw, 3.8rem); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 18px; }
+.author-line { font-size: 0.95rem; margin-bottom: 4px; }
+.author-line strong { color: #fff; }
+.author-line span { color: #f472b6; font-weight: 600; }
+.role-caps { font-size: 0.72rem; letter-spacing: 1.8px; text-transform: uppercase; color: #94a3b8; margin-bottom: 18px; }
+.hero-desc { color: #cbd5e1; font-size: 1rem; max-width: 540px; margin-bottom: 28px; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+.btn-grad { padding: 12px 22px; border-radius: 50px; background: linear-gradient(90deg, #9333ea, #db2777); color: #fff; text-decoration: none; font-size: 0.88rem; font-weight: 600; box-shadow: 0 8px 25px rgba(147,51,234,0.35); transition: 0.25s; }
+.btn-grad:hover { transform: translateY(-2px); }
+.btn-dark { padding: 12px 22px; border-radius: 50px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: #fff; text-decoration: none; font-size: 0.88rem; font-weight: 600; transition: 0.25s; }
+.btn-dark:hover { border-color: #c084fc; background: rgba(255,255,255,0.1); }
+.mini-tags { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.72rem; letter-spacing: 1.5px; color: #cbd5e1; text-transform: uppercase; margin-bottom: 24px; }
+.mini-tags span::before { content: "✦ "; color: #c084fc; }
+.follow-bar { display: flex; align-items: center; gap: 10px; font-size: 0.72rem; letter-spacing: 1.6px; color: #94a3b8; text-transform: uppercase; }
+.portrait-wrap { position: relative; max-width: 400px; margin: 0 auto; }
+.portrait-box { border-radius: 24px; overflow: hidden; border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 30px 70px rgba(0,0,0,0.7); background: #140c24; }
+.portrait-box img { width: 100%; height: 460px; object-fit: cover; display: block; }
+.float-badge { position: absolute; display: flex; align-items: center; gap: 10px; padding: 11px 15px; border-radius: 14px; background: rgba(18,12,34,0.86); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 12px 30px rgba(0,0,0,0.5); }
+.fb-icon { width: 32px; height: 32px; border-radius: 9px; background: rgba(168,85,247,0.22); color: #e879f9; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; }
+.fb-txt strong { display: block; font-size: 0.8rem; color: #fff; line-height: 1.2; }
+.fb-txt span { font-size: 0.7rem; color: #94a3b8; }
+.fb-1 { top: 38%; right: -28px; }
+.fb-2 { bottom: 26%; left: -34px; }
+.fb-3 { bottom: 6%; right: -24px; }
+.sec-head { margin-bottom: 38px; }
+.sec-head h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); font-weight: 800; line-height: 1.15; margin-bottom: 10px; }
+.sec-head p { color: #94a3b8; max-width: 620px; font-size: 0.96rem; }
+.intro-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 40px; align-items: center; }
+.bullet-list { list-style: none; margin: 18px 0 26px; display: flex; flex-direction: column; gap: 10px; }
+.bullet-list li { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: #e2e8f0; }
+.bullet-list li::before { content: "●"; color: #ec4899; font-size: 0.85rem; }
+.video-frame { position: relative; border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); background: linear-gradient(135deg, #1e1136, #380d2a); aspect-ratio: 16/10; display: flex; align-items: center; justify-content: center; box-shadow: 0 24px 55px rgba(0,0,0,0.6); }
+.play-circle { width: 64px; height: 64px; border-radius: 50%; background: rgba(15,10,28,0.88); border: 1px solid rgba(255,255,255,0.2); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; cursor: pointer; transition: 0.25s; text-decoration: none; }
+.play-circle:hover { transform: scale(1.1); background: #db2777; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; }
+.glass-card { background: rgba(20,13,36,0.68); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.09); border-radius: 18px; overflow: hidden; transition: 0.25s; }
+.glass-card:hover { transform: translateY(-5px); border-color: rgba(219,39,119,0.45); }
+.vid-thumb { position: relative; height: 185px; background: linear-gradient(135deg, #1d1035, #3d0f2e); display: flex; align-items: center; justify-content: center; }
+.dur { position: absolute; bottom: 10px; right: 12px; background: rgba(0,0,0,0.78); padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 600; }
+.card-body { padding: 22px; }
+.pill-tag { display: inline-block; padding: 4px 11px; border-radius: 50px; background: rgba(168,85,247,0.16); color: #e879f9; font-size: 0.72rem; font-weight: 600; margin-bottom: 10px; }
+.glass-card h3 { font-size: 1.12rem; margin-bottom: 8px; color: #fff; }
+.glass-card p { font-size: 0.88rem; color: #94a3b8; }
+.stack-card { background: rgba(20,13,36,0.65); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; transition: 0.25s; }
+.stack-card:hover { border-color: rgba(168,85,247,0.45); transform: translateY(-3px); }
+.stack-icon { width: 38px; height: 38px; border-radius: 10px; background: rgba(168,85,247,0.18); color: #e879f9; display: flex; align-items: center; justify-content: center; font-weight: 700; margin-bottom: 14px; }
+.step-list { display: flex; flex-direction: column; gap: 14px; max-width: 820px; }
+.step-row { display: flex; align-items: flex-start; gap: 18px; background: rgba(20,13,36,0.68); border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; padding: 20px 24px; }
+.step-num { min-width: 34px; height: 34px; border-radius: 50%; background: rgba(168,85,247,0.2); border: 1px solid rgba(192,132,252,0.4); color: #e879f9; font-size: 0.78rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.cta-banner { background: linear-gradient(125deg, rgba(35,16,64,0.9), rgba(76,17,48,0.85)); border: 1px solid rgba(255,255,255,0.12); border-radius: 24px; padding: 54px 28px; text-align: center; }
+footer { border-top: 1px solid rgba(255,255,255,0.08); padding: 26px 0; text-align: center; color: #94a3b8; font-size: 0.85rem; }
+@media (max-width: 900px) { .hero-grid, .intro-grid { grid-template-columns: 1fr; } .menu { display: none; } .fb-1, .fb-2, .fb-3 { position: static; margin-top: 10px; } }
