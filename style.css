@@ -84,3 +84,19 @@ h1 { font-size: clamp(2.6rem, 4.8vw, 4.1rem); line-height: 1.12; font-weight: 80
 .cta-banner { background: linear-gradient(125deg, rgba(35,16,64,0.92), rgba(76,17,48,0.88)); border: 1px solid rgba(255,255,255,0.14); border-radius: 26px; padding: 58px 32px; text-align: center; }
 footer { border-top: 1px solid rgba(255,255,255,0.09); padding: 28px 0; text-align: center; color: #cbd5e1; font-size: 0.92rem; }
 @media (max-width: 920px) { .hero-grid, .intro-grid { grid-template-columns: 1fr; } .menu { display: none; } .fb-1, .fb-2, .fb-3 { position: static; margin-top: 10px; } }
+/* Horizontal Infinite Marquee under Photo */
+.marquee-wrap { margin-top: 18px; overflow: hidden; border-radius: 14px; background: rgba(16,11,32,0.75); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.12); padding: 11px 0; position: relative; }
+.marquee-track { display: flex; gap: 14px; width: max-content; animation: scrollLeft 22s linear infinite; }
+.marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+.m-chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; border-radius: 50px; background: rgba(168,85,247,0.16); border: 1px solid rgba(232,121,249,0.32); color: #f1f5f9; font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
+@keyframes scrollLeft { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+/* Interactive Hover Pop-up for Video Introduction Section */
+.intro-hover-zone { transition: transform 0.35s ease; }
+.intro-hover-zone:hover .video-frame { transform: scale(1.04) translateY(-6px); border-color: #e11d48; box-shadow: 0 30px 70px rgba(225,29,72,0.45); }
+.intro-hover-zone:hover .play-circle { transform: scale(1.22); background: linear-gradient(135deg, #9333ea, #e11d48); box-shadow: 0 0 35px rgba(225,29,72,0.85); }
+.intro-hover-zone .bullet-list li { transition: transform 0.3s ease, color 0.3s ease; }
+.intro-hover-zone:hover .bullet-list li:nth-child(1) { transform: translateX(10px) scale(1.03); color: #f472b6; }
+.intro-hover-zone:hover .bullet-list li:nth-child(2) { transform: translateX(10px) scale(1.03); color: #c084fc; transition-delay: 0.05s; }
+.intro-hover-zone:hover .bullet-list li:nth-child(3) { transform: translateX(10px) scale(1.03); color: #60a5fa; transition-delay: 0.1s; }
+.intro-hover-zone:hover .bullet-list li:nth-child(4) { transform: translateX(10px) scale(1.03); color: #f472b6; transition-delay: 0.15s; }
