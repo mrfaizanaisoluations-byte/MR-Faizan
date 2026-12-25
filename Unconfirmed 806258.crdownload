@@ -1,0 +1,375 @@
+/* =========================================================
+   PORTFOLIO — script.js
+   Sections: 1) helpers 2) 3D canvas 3) nav 4) progress
+             5) spotlight 6) reveal 7) counters 8) tilt
+             9) card glow 10) portrait fallback 11) form 12) init
+   ========================================================= */
+(function () {
+  "use strict";
+
+  /* ---------- 1. helpers ---------- */
+  var qs = function (s, c) { return (c || document).querySelector(s); };
+  var qsa = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- 2. 3D particle field (canvas) ---------- */
+  function initScene() {
+    var canvas = qs("#scene");
+    if (!canvas || reduceMotion) return;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = 0, H = 0, cx = 0, cy = 0;
+    var dots = [], LINK = 130;
+    var mx = 0, my = 0;
+
+    function resize() {
+      W = canvas.clientWidth;
+      H = canvas.clientHeight;
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cx = W / 2;
+      cy = H / 2;
+      build();
+    }
+
+    function build() {
+      dots = [];
+      var count = Math.max(48, Math.min(120, Math.round((W * H) / 16000)));
+      for (var i = 0; i < count; i++) {
+        dots.push({
+          x: (Math.random() - 0.5) * W * 1.2,
+          y: (Math.random() - 0.5) * H * 1.2,
+          z: Math.random() * 1400 + 260,
+          r: Math.random() * 1.6 + 0.6,
+          hue: Math.random() > 0.5 ? 289 : 258
+        });
+      }
+    }
+
+    function frame() {
+      ctx.clearRect(0, 0, W, H);
+      var fov = 620;
+      var pts = [];
+
+      for (var i = 0; i < dots.length; i++) {
+        var d = dots[i];
+        d.z -= 1.35;                                   // fly toward viewer
+        if (d.z < 80) {
+          d.z = 1500;
+          d.x = (Math.random() - 0.5) * W * 1.2;
+          d.y = (Math.random() - 0.5) * H * 1.2;
+        }
+        var k = fov / d.z;
+        var sx = cx + d.x * k + mx * 26 * k;
+        var sy = cy + d.y * k + my * 26 * k;
+        var alpha = Math.max(0, Math.min(0.62, (1500 - d.z) / 1500 * 0.9));
+        var rad = Math.max(0.35, d.r * k * 1.4);
+
+        if (sx > -60 && sx < W + 60 && sy > -60 && sy < H + 60) {
+          ctx.beginPath();
+          ctx.arc(sx, sy, rad, 0, Math.PI * 2);
+          ctx.fillStyle = "hsla(" + d.hue + ", 92%, 74%, " + alpha + ")";
+          ctx.fill();
+          pts.push({ x: sx, y: sy, a: alpha });
+        }
+      }
+
+      /* connect nearby dots — cheap "depth graph" look */
+      for (var p = 0; p < pts.length; p++) {
+        for (var q = p + 1; q < pts.length; q++) {
+          var dx = pts[p].x - pts[q].x;
+          var dy = pts[p].y - pts[q].y;
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < LINK) {
+            ctx.beginPath();
+            ctx.moveTo(pts[p].x, pts[p].y);
+            ctx.lineTo(pts[q].x, pts[q].y);
+            ctx.strokeStyle = "rgba(167,139,250," + (0.11 * (1 - dist / LINK)) + ")";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    window.addEventListener("resize", resize, { passive: true });
+    window.addEventListener("mousemove", function (e) {
+      mx = (e.clientX / window.innerWidth - 0.5) * 2;
+      my = (e.clientY / window.innerHeight - 0.5) * 2;
+    }, { passive: true });
+
+    resize();
+    frame();
+  }
+
+  /* ---------- 3. nav ---------- */
+  function initNav() {
+    var nav = qs("#nav");
+    var burger = qs("#burger");
+    var links = qs("#navLinks");
+    var items = qsa("#navLinks a");
+    var sections = items
+      .map(function (a) { return qs(a.getAttribute("href")); })
+      .filter(Boolean);
+
+    function onScroll() {
+      if (nav) nav.classList.toggle("scrolled", window.scrollY > 24);
+
+      var pos = window.scrollY + window.innerHeight * 0.32;
+      var current = null;
+      sections.forEach(function (sec) {
+        if (sec.offsetTop <= pos) current = sec.id;
+      });
+      items.forEach(function (a) {
+        a.classList.toggle("active", a.getAttribute("href") === "#" + current);
+      });
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    if (burger && links) {
+      burger.addEventListener("click", function () {
+        var open = links.classList.toggle("open");
+        burger.classList.toggle("open", open);
+        burger.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      items.forEach(function (a) {
+        a.addEventListener("click", function () {
+          links.classList.remove("open");
+          burger.classList.remove("open");
+          burger.setAttribute("aria-expanded", "false");
+        });
+      });
+      document.addEventListener("click", function (e) {
+        if (!links.contains(e.target) && !burger.contains(e.target)) {
+          links.classList.remove("open");
+          burger.classList.remove("open");
+          burger.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+  }
+
+  /* ---------- 4. scroll progress bar ---------- */
+  function initProgress() {
+    var bar = qs("#progress");
+    if (!bar) return;
+    function tick() {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      var p = h > 0 ? (window.scrollY / h) * 100 : 0;
+      bar.style.width = p + "%";
+    }
+    window.addEventListener("scroll", tick, { passive: true });
+    window.addEventListener("resize", tick);
+    tick();
+  }
+
+  /* ---------- 5. cursor spotlight ---------- */
+  function initSpotlight() {
+    var spot = qs(".spotlight");
+    if (!spot || reduceMotion || window.matchMedia("(hover: none)").matches) return;
+    window.addEventListener("mousemove", function (e) {
+      spot.classList.add("on");
+      spot.style.transform = "translate3d(" + e.clientX + "px," + e.clientY + "px,0)";
+    }, { passive: true });
+  }
+
+  /* ---------- 6. reveal on scroll ---------- */
+  function initReveal() {
+    var els = qsa(".reveal");
+    if (!els.length) return;
+
+    if (!("IntersectionObserver" in window) || reduceMotion) {
+      els.forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------- 7. number counters ---------- */
+  function initCounters() {
+    var nodes = qsa("[data-count]");
+    if (!nodes.length) return;
+
+    function run(el) {
+      var target = parseFloat(el.getAttribute("data-count")) || 0;
+      var suffix = el.getAttribute("data-suffix") || "";
+      var dur = 1500, start = null;
+
+      function step(ts) {
+        if (!start) start = ts;
+        var prog = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - prog, 3);
+        el.textContent = Math.round(target * eased).toLocaleString() + suffix;
+        if (prog < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    if (!("IntersectionObserver" in window) || reduceMotion) {
+      nodes.forEach(function (el) {
+        el.textContent = (parseFloat(el.getAttribute("data-count")) || 0).toLocaleString() +
+          (el.getAttribute("data-suffix") || "");
+      });
+      return;
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          run(entry.target);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+
+    nodes.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------- 8. 3D tilt ---------- */
+  function initTilt() {
+    var cards = qsa("[data-tilt]");
+    if (!cards.length || reduceMotion || window.matchMedia("(hover: none)").matches) return;
+
+    cards.forEach(function (card) {
+      var raf = null, tx = 0, ty = 0;
+
+      function apply() {
+        card.style.setProperty("--ry", tx.toFixed(2) + "deg");
+        card.style.setProperty("--rx", ty.toFixed(2) + "deg");
+        raf = null;
+      }
+
+      card.addEventListener("mousemove", function (e) {
+        var r = card.getBoundingClientRect();
+        tx = ((e.clientX - r.left) / r.width - 0.5) * 16;
+        ty = ((e.clientY - r.top) / r.height - 0.5) * -16;
+        if (!raf) raf = requestAnimationFrame(apply);
+      });
+
+      card.addEventListener("mouseleave", function () {
+        tx = 0; ty = 0;
+        if (!raf) raf = requestAnimationFrame(apply);
+      });
+    });
+  }
+
+  /* ---------- 9. card cursor glow ---------- */
+  function initCardGlow() {
+    qsa(".card").forEach(function (card) {
+      card.addEventListener("mousemove", function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", ((e.clientX - r.left) / r.width) * 100 + "%");
+        card.style.setProperty("--my", ((e.clientY - r.top) / r.height) * 100 + "%");
+      });
+    });
+  }
+
+  /* ---------- 10. portrait fallback (missing profile.jpg) ---------- */
+  function initPortrait() {
+    var img = qs("#portraitImg");
+    if (!img) return;
+    var wrap = img.closest(".portrait");
+
+    function fail() {
+      if (wrap) wrap.classList.add("no-img");
+      img.style.display = "none";
+    }
+
+    img.addEventListener("error", fail);
+    if (img.complete && img.naturalWidth === 0) fail();
+  }
+
+  /* ---------- 11. contact form ---------- */
+  function initForm() {
+    var form = qs("#contactForm");
+    if (!form) return;
+
+    var toast = qs("#toast");
+    var timer = null;
+
+    function say(msg, isError) {
+      if (!toast) return;
+      toast.innerHTML = msg;
+      toast.classList.toggle("err", !!isError);
+      toast.classList.add("show");
+      window.clearTimeout(timer);
+      timer = window.setTimeout(function () { toast.classList.remove("show"); }, 4200);
+    }
+
+    function markInvalid(input, bad) {
+      var field = input.closest(".field");
+      if (field) field.classList.toggle("invalid", bad);
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = form.elements.name;
+      var email = form.elements.email;
+      var message = form.elements.message;
+      var ok = true;
+
+      if (!name.value.trim()) { markInvalid(name, true); ok = false; } else { markInvalid(name, false); }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) { markInvalid(email, true); ok = false; } else { markInvalid(email, false); }
+      if (message.value.trim().length < 10) { markInvalid(message, true); ok = false; } else { markInvalid(message, false); }
+
+      if (!ok) {
+        say("Please fill your <b>name</b>, a valid <b>email</b> and a short message.", true);
+        var first = form.querySelector(".field.invalid input, .field.invalid textarea");
+        if (first) first.focus();
+        return;
+      }
+
+      var btn = form.querySelector("button[type=submit]");
+      var label = btn ? btn.innerHTML : "";
+      if (btn) { btn.disabled = true; btn.innerHTML = "Sending…"; }
+
+      window.setTimeout(function () {
+        say("Thanks <b>" + name.value.trim().split(" ")[0] + "</b> — your message is in. I’ll reply within 12 hours.");
+        form.reset();
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = label;
+        }
+      }, 900);
+    });
+  }
+
+  /* ---------- 12. init everything ---------- */
+  function init() {
+    var y = qs("#year");
+    if (y) y.textContent = String(new Date().getFullYear());
+
+    initNav();
+    initProgress();
+    initReveal();
+    initCounters();
+    initTilt();
+    initCardGlow();
+    initPortrait();
+    initForm();
+    initSpotlight();
+    initScene();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
